@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Bhagavad Gita — Interactive Shloka Library</title>
+<meta name="description" content="An illustrated, interactive study of the Bhagavad Gita, one shloka at a time." />
+<meta name="theme-color" content="#090B10" />
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{--bg:#090B10;--bg2:#101522;--card:#141a29;--line:rgba(212,163,89,.22);--text:#F3EFE6;--muted:#94A3B8;--gold:#D4A359;
+ --t1:#3a2d12;--t2:#10304a;--t3:#3d1a26;--t4:#123a2e;--t5:#2c1f4a;--radius:22px;--shadow:0 20px 40px -24px rgba(0,0,0,.8)}
+body.parchment{--bg:#F7F3EB;--bg2:#EFE8DA;--card:#FFFCF6;--line:rgba(176,128,55,.3);--text:#1C1915;--muted:#665E50;--gold:#A8741F;
+ --t1:#F6E7C4;--t2:#D8ECF8;--t3:#F8DCE3;--t4:#D6F0E3;--t5:#E6DCF8;--shadow:0 18px 36px -24px rgba(85,60,20,.35)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;transition:background .3s,color .3s}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:10px}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem clamp(1rem,4vw,2.5rem);background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:.75rem;min-width:0}
+.mark{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:rgba(212,163,89,.12);font-family:'Cinzel',serif;font-weight:700;color:var(--gold);font-size:.8rem}
+.brand b{display:block;font-family:'Cinzel',serif;letter-spacing:.16em;text-transform:uppercase;font-size:.8rem}
+.brand small{display:block;color:var(--muted);font-size:.72rem}
+.pill{display:inline-flex;align-items:center;gap:.45rem;min-height:40px;padding:.45rem .9rem;border-radius:999px;border:1px solid var(--line);background:rgba(212,163,89,.08);font-size:.78rem;font-weight:600}
+.pill:hover{background:rgba(212,163,89,.18)}
+main{max-width:1320px;margin:0 auto;padding:clamp(1.5rem,5vw,3.5rem) clamp(1rem,4vw,2.5rem) 5rem}
+h1{font-family:'Cinzel',serif;font-size:clamp(1.7rem,4.5vw,2.9rem);line-height:1.15;margin:0 0 .6rem;letter-spacing:-.01em}
+h1 span{background:linear-gradient(135deg,#F3D59B,#D4A359 55%,#B88335);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.parchment h1 span{background:linear-gradient(135deg,#96641E,#B8802E 55%,#754B11);-webkit-background-clip:text;background-clip:text}
+.lead{color:var(--muted);max-width:56ch;line-height:1.7;margin:0 0 1.8rem}
+.bar{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;justify-content:space-between;margin-bottom:1.4rem}
+.search{position:relative;flex:1 1 260px;max-width:420px}
+.search input{width:100%;height:46px;padding:0 1rem 0 2.6rem;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-size:.9rem}
+.search svg{position:absolute;left:.95rem;top:50%;transform:translateY(-50%);color:var(--muted)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--card)}
+.seg button{border:0;background:none;width:42px;height:38px;border-radius:999px;display:grid;place-items:center;color:var(--muted)}
+.seg button[aria-pressed=true]{background:rgba(212,163,89,.22);color:var(--gold)}
+.label{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:700;margin:0 0 .9rem}
+.grid{display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+.tile{position:relative;display:flex;flex-direction:column;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);transition:transform .25s cubic-bezier(.16,1,.3,1),border-color .25s;min-height:300px}
+.tile:hover{transform:translateY(-4px);border-color:var(--gold)}
+.cover{position:relative;height:150px;background:linear-gradient(150deg,var(--tint),var(--card));overflow:hidden}
+.cover i{position:absolute;right:-.2rem;bottom:-1.6rem;font:700 6.5rem/1 'Cinzel',serif;font-style:normal;color:var(--gold);opacity:.16}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover em{position:absolute;left:1rem;top:1rem;font-style:normal;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:.3rem .65rem;border-radius:999px;background:rgba(9,11,16,.72);color:#F0CF92;backdrop-filter:blur(6px)}
+.body{display:flex;flex-direction:column;gap:.5rem;padding:1.1rem 1.2rem 1.2rem;flex:1}
+.body h2{font-family:'Cinzel',serif;font-size:1.05rem;line-height:1.35;margin:0}
+.body p{margin:0;color:var(--muted);font-size:.85rem;line-height:1.55}
+.sk{font-size:.95rem!important;color:var(--gold)!important;opacity:.95}
+.meta{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:.75rem;color:var(--muted);padding-top:.7rem}
+.meta b{color:var(--gold);font-weight:600}
+.tile.new{align-items:center;justify-content:center;gap:.8rem;border-style:dashed;background:transparent;text-align:center;padding:1.5rem;box-shadow:none}
+.plus{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:1.8rem;color:var(--gold);background:rgba(212,163,89,.14)}
+.grid.list{grid-template-columns:1fr}
+.list .tile{flex-direction:row;min-height:0;align-items:stretch}
+.list .cover{width:150px;height:auto;min-height:120px;flex:none}
+.list .tile.new{flex-direction:row;justify-content:flex-start;text-align:left;min-height:90px}
+.empty{display:none;color:var(--muted);padding:2rem 0}
+dialog{max-width:min(92vw,460px);border:1px solid var(--line);border-radius:var(--radius);background:var(--card);color:var(--text);padding:1.6rem}
+dialog::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(4px)}
+dialog h3{font-family:'Cinzel',serif;margin:0 0 .8rem}dialog ol{padding-left:1.2rem;line-height:1.8;color:var(--muted);font-size:.9rem}dialog code{color:var(--gold)}
+@media(max-width:520px){.brand small{display:none}.list .cover{width:96px}.list .cover i{font-size:4rem}.pill span.t{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./" aria-label="Library home"><span class="mark">गीता</span><span><b>Bhagavad Gita</b><small>Interactive illustrated study</small></span></a>
+  <button id="theme" class="pill" type="button" aria-label="Toggle light or dark theme"><span id="ti">☀️</span><span class="t" id="tt">Parchment</span></button>
+</header>
+<main>
+  <h1><span>Shloka Library</span></h1>
+  <p class="lead">One shloka at a time — read, explore the interactive models and study the illustrations. Pick a tile to begin.</p>
+  <div class="bar">
+    <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search shlokas" aria-label="Search shlokas" /></label>
+    <div class="seg" role="group" aria-label="Layout">
+      <button id="vg" type="button" aria-pressed="true" aria-label="Grid view"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></button>
+      <button id="vl" type="button" aria-pressed="false" aria-label="List view"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </div>
+  <p class="label">Shlokas</p>
+  <div id="grid" class="grid"></div>
+  <p id="empty" class="empty">No shlokas match your search.</p>
+  <noscript><p><a href="shloka-2-12/index.html">Open Shloka 12 →</a></p></noscript>
+</main>
+<dialog id="dlg"><h3>Add the next shloka</h3><ol>
+  <li>Generate the new shloka page and put it in its own folder, e.g. <code>shloka-2-13/index.html</code>.</li>
+  <li>Place that shloka's images (<code>1.jpg</code>, <code>2.jpg</code> …) in the same folder.</li>
+  <li>Add one entry for it in <code>data/shlokas.js</code> — its tile appears here automatically.</li></ol>
+  <button class="pill" id="dx" type="button">Got it</button></dialog>
+<script src="data/shlokas.js"></script>
+<script>
+(function(){
+  var S=(window.SHLOKAS||[]).slice().sort(function(a,b){return a.chapter-b.chapter||a.verse-b.verse}),
+      g=document.getElementById('grid'),q=document.getElementById('q'),em=document.getElementById('empty'),
+      tints=['var(--t1)','var(--t2)','var(--t3)','var(--t4)','var(--t5)'];
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+  function render(f){
+    g.innerHTML='';var n=0;
+    S.forEach(function(s,i){
+      var hay=(s.title+' '+s.tagline+' '+s.sanskrit+' shloka '+s.verse+' chapter '+s.chapter+' '+s.chapter+'.'+s.verse).toLowerCase();
+      if(f&&hay.indexOf(f)<0)return;n++;
+      var a=el('a','tile');a.href=s.path;a.style.setProperty('--tint',tints[i%5]);a.setAttribute('aria-label','Open Shloka '+s.verse+': '+s.title);
+      var c=el('div','cover');c.appendChild(el('em',null,'Shloka '+s.verse));c.appendChild(el('i',null,s.chapter+'.'+s.verse));
+      if(s.cover){var im=new Image();im.alt='';im.loading='lazy';im.decoding='async';im.onerror=function(){im.remove()};im.src=s.cover;c.insertBefore(im,c.firstChild)}
+      var b=el('div','body');b.appendChild(el('h2',null,s.title));if(s.sanskrit)b.appendChild(el('p','sk',s.sanskrit));if(s.tagline)b.appendChild(el('p',null,s.tagline));
+      var m=el('div','meta');m.appendChild(el('span',null,'Chapter '+s.chapter+' · '+s.chapters+' chapters'));m.appendChild(el('b',null,'Open →'));b.appendChild(m);
+      a.appendChild(c);a.appendChild(b);g.appendChild(a);
+    });
+    if(!f){var nw=el('button','tile new');nw.type='button';nw.appendChild(el('span','plus','+'));var t=el('div');t.appendChild(el('h2',null,'Add next shloka'));t.lastChild.style.cssText='font:600 1rem Cinzel,serif;margin:0 0 .3rem';t.appendChild(el('p',null,'Each shloka gets its own page and image folder.'));t.lastChild.style.cssText='margin:0;color:var(--muted);font-size:.82rem';nw.appendChild(t);nw.onclick=function(){document.getElementById('dlg').showModal()};g.appendChild(nw)}
+    em.style.display=(f&&!n)?'block':'none';
+  }
+  q.addEventListener('input',function(){render(q.value.trim().toLowerCase())});
+  document.getElementById('dx').onclick=function(){document.getElementById('dlg').close()};
+  function view(l){g.classList.toggle('list',l);document.getElementById('vg').setAttribute('aria-pressed',!l);document.getElementById('vl').setAttribute('aria-pressed',l);try{localStorage.setItem('gita-view',l?'list':'grid')}catch(e){}}
+  document.getElementById('vg').onclick=function(){view(false)};document.getElementById('vl').onclick=function(){view(true)};
+  function theme(p){document.body.classList.toggle('parchment',p);document.getElementById('ti').textContent=p?'🌙':'☀️';document.getElementById('tt').textContent=p?'Cosmic':'Parchment';try{localStorage.setItem('gita-theme',p?'parchment':'cosmic')}catch(e){}}
+  document.getElementById('theme').onclick=function(){theme(!document.body.classList.contains('parchment'))};
+  try{var t=localStorage.getItem('gita-theme');theme(t?t==='parchment':matchMedia('(prefers-color-scheme: light)').matches);if(localStorage.getItem('gita-view')==='list')view(true)}catch(e){}
+  render('');
+})();
+</script>
+</body>
+</html>
