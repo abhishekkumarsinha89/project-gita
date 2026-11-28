@@ -37,5 +37,17 @@ window.SHLOKAS = [
     //cover: "shloka-2-14/1.jpg",
     chapters: 6,
     updated: "2026-11-29"
+  },
+  {
+    id: "2-15",
+    chapter: 2,
+    verse: 15,
+    title: "Feel Everything. Stay Balanced.",
+    tagline: "The one who stays even in pleasure and pain is fit for immortality",
+    sanskrit: "यं हि न व्यथयन्त्येते पुरुषं पुरुषर्षभ",
+    path: "shloka-2-15/index.html",
+    //cover: "shloka-2-15/1.jpg",
+    chapters: 12,
+    updated: "2026-11-29"
   }
 ];
