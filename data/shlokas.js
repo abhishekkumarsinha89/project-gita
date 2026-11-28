@@ -25,5 +25,17 @@ window.SHLOKAS = [
     /*cover: "shloka-2-13/1.jpg",*/
     chapters: 10,
     updated: "2026-11-29"
+  },
+  {
+    id: "2-14",
+    chapter: 2,
+    verse: 14,
+    title: "Pleasure and Pain: See the Whole Truth",
+    tagline: "Sukh and dukh are two faces of one coin — half-truths cause suffering, the whole truth leads to anand.",
+    sanskrit: "मात्रास्पर्शास्तु कौन्तेय शीतोष्णसुखदुःखदाः",
+    path: "shloka-2-14/index.html",
+    //cover: "shloka-2-14/1.jpg",
+    chapters: 6,
+    updated: "2026-11-29"
   }
 ];
